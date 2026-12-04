@@ -80,17 +80,17 @@ section.intro{padding:120px 0 40px}
 .standfirst{font-size:clamp(26px,3.6vw,44px);line-height:1.25;letter-spacing:-.02em;font-weight:600;color:var(--ink);max-width:1020px;margin:0}
 .standfirst::first-line{color:var(--red)}
 
-/* ---- work: image-led, no cards / borders / shadows ---- */
-.work-item{margin:0 0 140px}
-.work-item:last-of-type{margin-bottom:0}
+/* ---- work: two vertical films, no cards / borders / shadows ---- */
+.showreel{display:grid;grid-template-columns:repeat(2,minmax(0,420px));gap:56px 40px;align-items:start}
+.work-item{margin:0}
 .work-item figure{margin:0 0 28px}
-.work-item img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center;animation:rise .8s ease-out both}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.work-cat{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin:0 0 16px}
-.work-item h3{margin:0 0 18px}
-.work-standfirst{font-size:clamp(19px,2.2vw,24px);line-height:1.5;color:var(--ink2);max-width:760px;margin:0 0 16px}
-.work-note{font-size:14px;letter-spacing:.06em;color:var(--muted);margin:0}
+.work-item img,.showreel video{width:100%;height:auto;display:block;background:#e9e2d3}
+.showreel video{aspect-ratio:9/16;object-fit:cover}
+.work-item h3{margin:0;max-width:14em}
 #work .small{margin-top:80px;max-width:760px}
+@media (max-width:760px){
+  .showreel{grid-template-columns:minmax(0,1fr);max-width:420px;gap:72px}
+}
 
 /* ---- flat colour fields: one colour per section ---- */
 .field-red{background:var(--red);color:#fff}
