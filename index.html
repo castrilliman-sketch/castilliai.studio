@@ -67,32 +67,38 @@
         <div class="section-head">
           <p class="eyebrow">Showreel — sample work</p>
           <h2>The work.</h2>
-          <p class="lead">Sample concepts, made to show the style. Each one is a 5–15 second format a beauty brand can use on TikTok and Instagram.</p>
+          <p class="lead">Two sample concepts, made to show the style. Each one is a 5-second vertical film a beauty brand can use on TikTok and Instagram.</p>
         </div>
 
-        <article class="work-item">
-          <figure><picture><source srcset="/assets/serum-glow.webp" type="image/webp"><img src="/assets/serum-glow.jpg" alt="A gold serum dropper releasing a single golden drop above skin, in warm light" width="1408" height="880" loading="lazy"></picture></figure>
-          <p class="work-cat">Sample concept &nbsp;·&nbsp; Serum</p>
-          <h3>Your skin in 5 seconds.</h3>
-          <p class="work-standfirst">When a beauty brand wanted its serum to sell in five seconds, we made a 5–15 second video that shows the texture first.</p>
-          <p class="work-note">Hook in second 1 · Product in use · Caption + posting order included</p>
-        </article>
-
-        <article class="work-item">
-          <figure><picture><source srcset="/assets/lip-balm.webp" type="image/webp"><img src="/assets/lip-balm.jpg" alt="A pale lip balm tube lying on warm stone in golden sunlight, with dried flowers" width="1408" height="880" loading="lazy"></picture></figure>
-          <p class="work-cat">Sample concept &nbsp;·&nbsp; Lip balm</p>
-          <h3>The one in every bag.</h3>
-          <p class="work-standfirst">When a beauty brand wanted a pocket product to look like a hero product, we shot it in three shots, vertical 9:16.</p>
-          <p class="work-note">Hook in second 1 · Three shots, vertical 9:16 · Caption + posting order included</p>
-        </article>
-
-        <article class="work-item">
-          <figure><picture><source srcset="/assets/hair-oil.webp" type="image/webp"><img src="/assets/hair-oil.jpg" alt="An amber glass hair oil bottle on gold silk in warm amber light" width="1408" height="880" loading="lazy"></picture></figure>
-          <p class="work-cat">Sample concept &nbsp;·&nbsp; Hair oil</p>
-          <h3>Shine, without the grease.</h3>
-          <p class="work-standfirst">When a beauty brand wanted the result to be the ad, we showed it on camera — before / after, fast, in under fifteen seconds.</p>
-          <p class="work-note">Hook in second 1 · Result shown on camera · Caption + posting order included</p>
-        </article>
+        <div class="showreel">
+          <article class="work-item">
+            <figure>
+              <video autoplay loop muted playsinline preload="metadata" poster="/assets/serum-frosted-showreel-poster.jpg" width="720" height="1280" aria-label="Serum — light and texture concept">
+                <source src="/assets/serum-frosted-showreel-web.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <h3>Serum — light &amp; texture concept</h3>
+          </article>
+          <article class="work-item">
+            <figure>
+              <video autoplay loop muted playsinline preload="metadata" poster="/assets/lipstick-showreel-poster.jpg" width="720" height="1280" aria-label="Lipstick — minimal stone concept">
+                <source src="/assets/lipstick-showreel-web.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <h3>Lipstick — minimal stone concept</h3>
+          </article>
+        </div>
+        <script>
+          (function () {
+            if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            document.querySelectorAll('.showreel video').forEach(function (v) {
+              v.autoplay = false;
+              v.removeAttribute('autoplay');
+              v.pause();
+              v.load();
+            });
+          })();
+        </script>
 
         <p class="small">Samples above are studio concepts to show the format, not client work. No client names, results or testimonials are claimed on this page.</p>
       </div>
