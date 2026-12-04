@@ -151,3 +151,18 @@ section.intro{padding:120px 0 40px}
   html{scroll-behavior:auto}
   .hero-photo,.work-item img{animation:none}
 }
+
+/* picture wraps the WebP source; the img remains the JPEG fallback */
+.hero picture{position:absolute;inset:0;display:block}
+.work-item picture{display:block}
+
+/* privacy page */
+.prose h1{font-size:clamp(56px,8vw,112px);margin:0 0 24px}
+.prose h2{font-size:clamp(28px,3.5vw,40px);text-transform:none;letter-spacing:-.03em;line-height:1.15;margin:1.5em 0 .45em}
+.prose p,.prose li{max-width:68ch}
+.prose ul{margin:0 0 1em;padding-left:1.25em}
+.prose li{margin:0 0 .45em}
+.prose a{border-bottom:2px solid var(--red)}
+.prose a:hover{background:var(--lavender)}
+button.text-cta{background:transparent;border:0;border-bottom:3px solid var(--red);border-radius:0;font:inherit;font-weight:800;letter-spacing:-.02em;cursor:pointer;color:inherit;text-align:left}
+.optout-status{display:block;margin-top:14px;font-size:15px;line-height:1.5;color:var(--muted);max-width:68ch}

@@ -1,0 +1,7 @@
+{
+  "_how_to_use": "Analytics stays OFF until provider is \"goatcounter\" AND site_id is the GoatCounter code for THIS site (the subdomain of https://CODE.goatcounter.com). /assets/analytics.js reads only this file. Nothing is sent while site_id is empty.",
+  "_todo": "CastilliAI Studio does not have a GoatCounter site yet. Create one at https://www.goatcounter.com/ for studio.castilliai.com and paste the code into site_id. Do not reuse mtdsoftwarecompare from mtd-site — that would mix this site's visits into the other site's stats.",
+  "provider": "goatcounter",
+  "site_id": "",
+  "respect_do_not_track": true
+}
