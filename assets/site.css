@@ -41,14 +41,32 @@ p{margin:0 0 1em}
 .nav-links a{font-size:15px;font-weight:600;color:var(--ink)}
 .nav-links a:hover{background:var(--lavender)}
 .menu-btn{display:none;background:none;border:0;padding:10px 0;font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
+section[id]{scroll-margin-top:72px}
 @media (max-width:860px){
-  .menu-btn{display:block;position:relative;z-index:60}
-  .nav-links{display:none}
-  body.menu-open{overflow:hidden}
-  body.menu-open .nav{background:var(--yellow)}
-  body.menu-open .nav-links{display:flex;position:fixed;inset:0;z-index:55;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:24px;background:var(--yellow)}
-  body.menu-open .nav-links a{font-size:clamp(40px,9vw,64px);font-weight:800;letter-spacing:-.03em;text-transform:uppercase;color:var(--ink);line-height:1.05}
-  body.menu-open .nav-links a:hover{background:none;color:var(--red)}
+  /* No backdrop-filter on mobile: it would make the fixed menu size itself
+     to the header instead of the viewport. */
+  .nav{background:rgba(247,242,233,.94);-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .3s ease}
+  .brand,.menu-btn{position:relative;z-index:60}
+  .menu-btn{display:block}
+  html.menu-open,body.menu-open{overflow:hidden;overscroll-behavior:none}
+  body.menu-open .nav{background:transparent}
+  .nav-links{display:flex;position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:55;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:104px 24px 40px;background:var(--yellow);opacity:0;visibility:hidden;pointer-events:none;clip-path:inset(0 0 100% 0);transform:translateY(-8px);transition:clip-path .45s cubic-bezier(.22,1,.36,1),opacity .3s ease,transform .45s cubic-bezier(.22,1,.36,1),visibility 0s linear .45s}
+  body.menu-open .nav-links{opacity:1;visibility:visible;pointer-events:auto;clip-path:inset(0 0 0 0);transform:translateY(0);transition-delay:0s}
+  .nav-links a{font-size:clamp(40px,9vw,64px);font-weight:800;letter-spacing:-.03em;text-transform:uppercase;color:var(--ink);line-height:1.05;opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1),color .2s ease}
+  body.menu-open .nav-links a{opacity:1;transform:translateY(0)}
+  body.menu-open .nav-links a:nth-child(1){transition-delay:.05s}
+  body.menu-open .nav-links a:nth-child(2){transition-delay:.1s}
+  body.menu-open .nav-links a:nth-child(3){transition-delay:.15s}
+  body.menu-open .nav-links a:nth-child(4){transition-delay:.2s}
+  body.menu-open .nav-links a:nth-child(5){transition-delay:.25s}
+  body.menu-open .nav-links a:nth-child(6){transition-delay:.3s}
+  body.menu-open .nav-links a:nth-child(7){transition-delay:.35s}
+  .nav-links a:hover{background:none;color:var(--red)}
+}
+@media (max-width:860px) and (prefers-reduced-motion:reduce){
+  .nav,.nav-links,.nav-links a{transition:none}
+  .nav-links{clip-path:none;transform:none}
+  .nav-links a{opacity:1;transform:none}
 }
 
 /* ---- sections: air, one idea per screen ---- */
