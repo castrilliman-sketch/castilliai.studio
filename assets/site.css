@@ -206,13 +206,14 @@ button.text-cta{background:transparent;border:0;border-bottom:3px solid var(--re
 }
 /* The hero film is dark, so the overlay copy switches to light colours and sits on a soft dark scrim. */
 .hero-media ~ .hero-scrim{background:
-  radial-gradient(ellipse 70% 55% at 50% 48%,rgba(8,6,4,.62) 0%,rgba(8,6,4,.42) 55%,rgba(8,6,4,0) 100%),
-  linear-gradient(180deg,rgba(8,6,4,.45) 0%,rgba(8,6,4,0) 22%,rgba(8,6,4,0) 72%,rgba(8,6,4,.55) 100%)}
+  radial-gradient(ellipse 70% 55% at 50% 48%,rgba(8,6,4,.70) 0%,rgba(8,6,4,.54) 55%,rgba(8,6,4,.12) 100%),
+  linear-gradient(180deg,rgba(8,6,4,.48) 0%,rgba(8,6,4,.12) 22%,rgba(8,6,4,.12) 72%,rgba(8,6,4,.62) 100%)}
 .hero-media ~ .hero-inner,.hero-media ~ .hero-inner h1,.hero-media ~ .hero-foot,.hero-media ~ .hero-foot a{color:#f7f2e9}
 .hero-media ~ .hero-inner .hero-wordmark{color:#f7f2e9}
 .hero-media ~ .hero-inner .hero-wordmark .hand{color:#f2cf8a}
 .hero-media ~ .hero-inner .hero-tag{color:#f7f2e9}
 .hero-media ~ .hero-inner .hero-cta-note{color:#e6dfd2}
+.hero-media ~ .hero-inner .hero-cta-note a{color:#f7f2e9} /* the link was still near-black, unreadable over the film */
 .hero-media ~ .hero-inner .text-cta{color:#f7f2e9;border-bottom-color:#f2cf8a}
 .hero-media ~ .hero-inner .hero-cta-note a::after{border-bottom-color:#f2cf8a}
 .hero-media ~ .hero-inner a:hover,.hero-media ~ .hero-foot a:hover{background:rgba(201,198,242,.28)}
