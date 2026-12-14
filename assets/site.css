@@ -195,3 +195,34 @@ section.intro{padding:120px 0 40px}
 .prose a:hover{background:var(--lavender)}
 button.text-cta{background:transparent;border:0;border-bottom:3px solid var(--red);border-radius:0;font:inherit;font-weight:800;letter-spacing:-.02em;cursor:pointer;color:inherit;text-align:left;display:inline-flex}
 .optout-status{display:block;margin-top:14px;font-size:15px;line-height:1.5;color:var(--muted);max-width:68ch}
+
+/* ---- hero video (replaces the hero still) ---- */
+.hero-media{position:absolute;inset:0;display:block;background:#0b0907}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none;animation:hero-in 1.2s ease-out both}
+.hero-video-desktop{display:none}
+@media (min-width:861px) and (orientation:landscape){
+  .hero-video-mobile{display:none}
+  .hero-video-desktop{display:block}
+}
+/* The hero film is dark, so the overlay copy switches to light colours and sits on a soft dark scrim. */
+.hero-media ~ .hero-scrim{background:
+  radial-gradient(ellipse 70% 55% at 50% 48%,rgba(8,6,4,.62) 0%,rgba(8,6,4,.42) 55%,rgba(8,6,4,0) 100%),
+  linear-gradient(180deg,rgba(8,6,4,.45) 0%,rgba(8,6,4,0) 22%,rgba(8,6,4,0) 72%,rgba(8,6,4,.55) 100%)}
+.hero-media ~ .hero-inner,.hero-media ~ .hero-inner h1,.hero-media ~ .hero-foot,.hero-media ~ .hero-foot a{color:#f7f2e9}
+.hero-media ~ .hero-inner .hero-wordmark{color:#f7f2e9}
+.hero-media ~ .hero-inner .hero-wordmark .hand{color:#f2cf8a}
+.hero-media ~ .hero-inner .hero-tag{color:#f7f2e9}
+.hero-media ~ .hero-inner .hero-cta-note{color:#e6dfd2}
+.hero-media ~ .hero-inner .text-cta{color:#f7f2e9;border-bottom-color:#f2cf8a}
+.hero-media ~ .hero-inner .hero-cta-note a::after{border-bottom-color:#f2cf8a}
+.hero-media ~ .hero-inner a:hover,.hero-media ~ .hero-foot a:hover{background:rgba(201,198,242,.28)}
+.hero-media ~ .hero-inner *,.hero-media ~ .hero-foot *{text-shadow:0 1px 18px rgba(0,0,0,.45)}
+@media (prefers-reduced-motion:reduce){.hero-video{animation:none}}
+/* Poster fallback via CSS background on the wrapper, so only the poster that matches the screen is
+   downloaded (a poster="" attribute would be fetched even for the hidden video). A <video> with no
+   source paints over its own background and can show a control bar, so hide it until it has a src. */
+.hero-media{background:#0b0907 url(/assets/lume-hero-916-poster.jpg) center/cover no-repeat}
+@media (min-width:861px) and (orientation:landscape){
+  .hero-media{background-image:url(/assets/lume-hero-169-poster.jpg)}
+}
+.hero-video:not([src]){visibility:hidden}
