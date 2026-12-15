@@ -123,11 +123,51 @@
   <main>
     <!-- Hero: full-viewport, full-bleed real photograph. The work is the pitch. -->
     <section class="hero" aria-label="CastilliAI Studio">
-      <!-- HERO_VIDEO_PLACEHOLDER: replace the still with the new ~10s premium showreel when it is delivered. Keep the “Try one video for £79” CTA. Do not invent or generate a video in this PR. -->
-      <picture>
-        <source srcset="/assets/hero.webp" type="image/webp">
-        <img class="hero-photo" src="/assets/hero.jpg" alt="An amber glass serum bottle on a pale marble plinth in warm golden light" width="2048" height="1152" fetchpriority="high">
-      </picture>
+      <!-- Hero video: 9:16 on phones/portrait screens, 16:9 on desktop. The inline script below picks one
+           source with matchMedia, so only the visible video is downloaded. Without JS, or with
+           prefers-reduced-motion, only the poster images are shown. -->
+      <div class="hero-media">
+        <video class="hero-video hero-video-mobile" muted loop playsinline preload="none" width="1080" height="1920" data-src="/assets/lume-hero-916.mp4" data-poster="/assets/lume-hero-916-poster.jpg" aria-label="Showreel: a frosted LUMÉ serum bottle, first as a pale packshot, then held in a hand over gold silk in warm light" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+        <video class="hero-video hero-video-desktop" muted loop playsinline preload="none" width="1920" height="1080" data-src="/assets/lume-hero-169.mp4" data-poster="/assets/lume-hero-169-poster.jpg" aria-label="Showreel: a frosted LUMÉ serum bottle, first as a pale packshot, then held in a hand over gold silk in warm light" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+      </div>
+      <script>
+        (function () {
+          var media = document.currentScript.previousElementSibling;
+          var mobile = media.querySelector('.hero-video-mobile');
+          var desktop = media.querySelector('.hero-video-desktop');
+          if (!window.matchMedia) return;
+          var wide = window.matchMedia('(min-width: 861px) and (orientation: landscape)');
+          var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+          function unload(v) {
+            v.pause();
+            v.autoplay = false;
+            v.removeAttribute('autoplay');
+            v.preload = 'none';
+            if (v.hasAttribute('src')) { v.removeAttribute('src'); v.load(); }
+          }
+          function update() {
+            var show = wide.matches ? desktop : mobile;
+            var hide = wide.matches ? mobile : desktop;
+            unload(hide);
+            if (!show.getAttribute('poster')) show.setAttribute('poster', show.getAttribute('data-poster'));
+            if (reduced.matches) { unload(show); return; }
+            show.muted = true;
+            show.loop = true;
+            show.preload = 'metadata';
+            if (show.getAttribute('src') !== show.getAttribute('data-src')) {
+              show.setAttribute('src', show.getAttribute('data-src'));
+              show.preload = 'metadata';
+            }
+            show.autoplay = true;
+            show.setAttribute('autoplay', '');
+            var p = show.play();
+            if (p && p.catch) p.catch(function () {});
+          }
+          update();
+          if (wide.addEventListener) { wide.addEventListener('change', update); reduced.addEventListener('change', update); }
+          else { wide.addListener(update); reduced.addListener(update); }
+        })();
+      </script>
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-inner">
         <p class="hero-wordmark">castilliai <span class="hand">studio</span></p>
