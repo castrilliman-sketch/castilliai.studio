@@ -416,6 +416,17 @@
       });
     })();
   </script>
+  <script>
+    /* Skip the count when this browser has turned analytics off, or asks not to be tracked (Do Not Track or Global Privacy Control), as the privacy notice says. */
+    (function () {
+      var off = false;
+      try { off = localStorage.getItem('studio-analytics-optout') === '1'; } catch (e) {}
+      var d = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      var dnt = d === '1' || d === 'yes' || navigator.globalPrivacyControl === true;
+      if (off || dnt) window.goatcounter = { no_onload: true };
+    })();
+  </script>
+  <script data-goatcounter="https://castilliai-studio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script src="/assets/analytics.js"></script>
 </body>
 </html>
