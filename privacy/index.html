@@ -60,18 +60,18 @@
           <li><strong>Google (Gmail)</strong> receives email sent to help@mtdsoftwarecompare.co.uk.</li>
           <li><strong>Stripe</strong> processes payments for the studio’s paid offers, including your card details, which stay with Stripe.</li>
           <li><strong>GitHub Pages</strong> hosts this website. Like most hosts, it may log technical data such as IP addresses for security.</li>
-          <li><strong>GoatCounter</strong> counts page views only when it is switched on, as described below.</li>
+          <li><strong>GoatCounter</strong> counts page views, as described below.</li>
         </ul>
         <p>Some of these companies may store data outside the UK. Their own privacy notices describe the safeguards they use. GoatCounter stores visit totals on servers in Finland and Germany.</p>
 
         <h2>Visitor statistics</h2>
         <p>This site does not use advertising cookies, and GoatCounter does not set a cookie to measure visits.</p>
-        <p>Page views are counted with <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a>, a privacy-friendly analytics service, once it is switched on. The script on each page reads one setting: the GoatCounter site code. If that code is missing, GoatCounter’s counter is not loaded and no visit is sent anywhere. Once a code is set, a page view is counted unless you turn analytics off on this page, or your browser sends Do Not Track or Global Privacy Control.</p>
+        <p>Page views are counted with <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a>, a privacy-friendly analytics service. It does not use cookies and does not collect personal data, and we only see aggregate page-view counts. A page view is counted unless you turn analytics off on this page, or your browser sends Do Not Track or Global Privacy Control.</p>
         <p>When a page view is counted, GoatCounter keeps totals rather than a profile of you. Those totals are the page address, the site that linked you here, browser and operating system type, language, screen width, and country, counted by day or hour. The totals are not linked to each other. GoatCounter does not store your IP address or the full browser header. It holds the site name, IP address and browser header in memory for up to 8 hours, only so a reload is not counted twice, and then discards them. A separate “one row per page view” option exists in GoatCounter and is off by default.</p>
         <p>The count does not include your name, email address, payment details, or anything you type. We look at totals, such as how many visits a page had. We don’t use them for advertising or to identify anyone. Visit totals stay in the GoatCounter account until they are deleted there. Deleted data may remain in GoatCounter’s backups for up to 30 days.</p>
         <p>The lawful basis is legitimate interests: seeing which pages are used so we can improve the site. You can object at any time.</p>
         <p><button type="button" class="text-cta" id="studio-optout" aria-pressed="false">Turn off analytics for this browser</button>
-        <span class="optout-status" id="studio-optout-status">Nothing is sent unless a GoatCounter site code is set and this browser allows analytics.</span></p>
+        <span class="optout-status" id="studio-optout-status">Analytics is on unless this browser has turned it off or asks not to be tracked.</span></p>
         <p>The only thing stored on your device for this is that on/off choice, and only if you use the button. It is saved in this browser’s local storage. It is not a cookie. Other browsers and devices are not affected.</p>
 
         <h2>Your rights</h2>
@@ -131,6 +131,17 @@
       });
     })();
   </script>
+  <script>
+    /* Skip the count when this browser has turned analytics off, or asks not to be tracked (Do Not Track or Global Privacy Control), as the privacy notice says. */
+    (function () {
+      var off = false;
+      try { off = localStorage.getItem('studio-analytics-optout') === '1'; } catch (e) {}
+      var d = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      var dnt = d === '1' || d === 'yes' || navigator.globalPrivacyControl === true;
+      if (off || dnt) window.goatcounter = { no_onload: true };
+    })();
+  </script>
+  <script data-goatcounter="https://castilliai-studio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script src="/assets/analytics.js"></script>
 </body>
 </html>

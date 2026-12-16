@@ -1,6 +1,6 @@
 /* Cookieless GoatCounter loader for CastilliAI Studio.
    One config spot: /config/analytics.json
-   The counter stays off until site_id is a real GoatCounter code.
+   The counter tag is now written directly into each page; this file no longer loads it.
    No cookies. Respects Do Not Track and Global Privacy Control.
    The only browser storage is the visitor's own opt-out, under studio-analytics-optout. */
 (function () {
@@ -41,12 +41,6 @@
         setStatus('Analytics is off for this browser. That choice is saved on this device only, and it is not a cookie.');
         return;
       }
-      if (!state.ready) {
-        setStatus(state.refused
-          ? 'Nothing is sent. No GoatCounter site code is set, and this browser also asks not to be tracked.'
-          : 'Analytics is allowed in this browser, but nothing is sent until a GoatCounter site code is added.');
-        return;
-      }
       if (state.refused) {
         setStatus('Nothing is sent from this browser, because it asks not to be tracked (Do Not Track or Global Privacy Control).');
         return;
@@ -71,23 +65,8 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootToggle);
   else bootToggle();
 
-  fetch('/config/analytics.json', { credentials: 'same-origin' })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (cfg) {
-      state.refused = trackingRefused() && (!cfg || cfg.respect_do_not_track !== false);
-      if (!cfg || cfg.provider !== 'goatcounter') {
-        wireToggle(state);
-        return;
-      }
-      var id = realId(cfg.site_id);
-      state.ready = !!id;
-      wireToggle(state);
-      if (!id || optedOut() || state.refused) return;
-      var g = document.createElement('script');
-      g.async = true;
-      g.src = 'https://gc.zgo.at/count.js';
-      g.setAttribute('data-goatcounter', 'https://' + id + '.goatcounter.com/count');
-      document.head.appendChild(g);
-    })
-    .catch(function () { wireToggle(state); });
+  // The GoatCounter tag (castilliai-studio) is now written directly into each page.
+  // This file only runs the opt-out button on the privacy page.
+  state.ready = true;
+  wireToggle(state);
 })();
