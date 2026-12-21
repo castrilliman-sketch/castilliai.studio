@@ -26,6 +26,18 @@
   <meta name="twitter:image" content="https://studio.castilliai.com/assets/og.jpg">
   <meta name="twitter:image:alt" content="An amber glass serum bottle on a pale marble plinth in warm golden light">
   <link rel="stylesheet" href="/assets/site.css">
+<style>/* Studio contact consistency 2026-12-21 (scoped) */
+.contact-hero{text-align:center;padding:84px 0 48px}.contact-hero h1{font-size:clamp(40px,7vw,72px)}
+.contact-hero .eyebrow{font-size:clamp(40px,7vw,72px);line-height:1.05;font-weight:800;color:var(--red);letter-spacing:-.02em;text-transform:none;margin:0}
+.contact-hero .lead{margin-left:auto;margin-right:auto}
+.email-pill{display:inline-block;margin-top:30px;background:var(--ink);color:var(--cream);border-radius:980px;padding:14px 26px;font-weight:700}
+.email-pill:hover{background:var(--red);color:#fff}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding-bottom:72px}
+.route{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:26px 22px;display:block}
+.route:hover{background:var(--lavender)}.route h3{font-size:20px;margin-bottom:10px}.route p{color:var(--muted);font-size:16px;line-height:1.5;margin:0}
+.route .go{display:block;margin-top:16px;font-weight:800;color:var(--red)}
+@media(max-width:640px){.contact-hero{padding:52px 0 36px}.email-pill{display:block}}
+</style>
 </head>
 <body>
   <header class="nav">
@@ -36,23 +48,15 @@
     </div>
   </header>
   <main>
-    <section>
-      <div class="narrow prose">
-        <p class="eyebrow">Contact</p>
-        <h1>Contact CastilliAI Studio.</h1>
-        <p class="lead">Email us at <a href="mailto:customerservices@castilliai.com" data-goatcounter-click="contact-click" data-goatcounter-title="Contact click"><strong>customerservices@castilliai.com</strong></a></p>
-        <p class="lead">Website: <a href="https://studio.castilliai.com/"><strong>studio.castilliai.com</strong></a></p>
-        <h2>What to write in the subject line</h2>
-        <ul>
-          <li><strong>Free sample video</strong> — subject “Sample video”, and tell us your product.</li>
-          <li><strong>Packs and monthly plans</strong> — subject “Studio order”, with the pack or plan name.</li>
-          <li><strong>Caption check (£39)</strong> — subject “Caption check”.</li>
-          <li><strong>Payment questions</strong> — subject “Payment”, with the email address you used at Stripe checkout.</li>
-          <li><strong>Privacy rights</strong> — subject “Privacy”. See our <a href="/privacy/">privacy notice</a>.</li>
-        </ul>
-        <p><a class="big-email" href="mailto:customerservices@castilliai.com?subject=CastilliAI%20Studio%20%E2%80%94%20sample%20video" data-goatcounter-click="studio-sample-click" data-goatcounter-title="Studio sample click">customerservices@castilliai.com</a></p>
-      </div>
-    </section>
+    <section class="contact-hero"><div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1>How can we help?</h1>
+      <p class="lead">Beautiful product videos, made to sell. Write to us below — your email opens ready to write, or just email us.</p>
+      <a class="email-pill" href="mailto:customerservices@castilliai.com" data-goatcounter-click="contact-click" data-goatcounter-title="Contact click">customerservices@castilliai.com</a>
+    </div></section>
+    <section style="padding-top:0"><div class="wrap"><div class="routes"><a class="route" href="mailto:customerservices@castilliai.com?subject=Sample%20video" data-goatcounter-click="studio-sample-click" data-goatcounter-title="Contact click"><h3>Free sample video</h3><p>Tell us about your product and where you sell it.</p><span class="go">Email us →</span></a><a class="route" href="mailto:customerservices@castilliai.com?subject=Studio%20order" data-goatcounter-click="contact-click" data-goatcounter-title="Contact click"><h3>Packs and monthly plans</h3><p>Tell us the pack or plan you are looking at.</p><span class="go">Email us →</span></a><a class="route" href="mailto:customerservices@castilliai.com?subject=Caption%20check" data-goatcounter-click="contact-click" data-goatcounter-title="Contact click"><h3>Caption check — £39</h3><p>Send the caption you want checked for unsafe claims.</p><span class="go">Email us →</span></a><a class="route" href="mailto:customerservices@castilliai.com?subject=Payment" data-goatcounter-click="contact-click" data-goatcounter-title="Contact click"><h3>Payment questions</h3><p>Include the email address you used at Stripe checkout.</p><span class="go">Email us →</span></a><a class="route" href="mailto:customerservices@castilliai.com?subject=Privacy" data-goatcounter-click="contact-click" data-goatcounter-title="Contact click"><h3>Privacy</h3><p>Your data and your rights. See our privacy notice first if it helps.</p><span class="go">Email us →</span></a></div>
+    <p class="small" style="text-align:center">We reply by email. Please do not include passwords or card details. See our <a href="/privacy/">privacy notice</a>.</p>
+    </div></section>
   </main>
   <footer class="footer">
     <div class="wrap">
